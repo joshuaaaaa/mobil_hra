@@ -1,7 +1,21 @@
 node_modules/
 package-lock.json
-android/
-ios/
 .DS_Store
 *.log
 .tmp-*
+
+# Android – projekt je součástí repozitáře (aby šel rovnou otevřít
+# v Android Studiu), ale výsledky sestavení a lokální nastavení ne.
+android/.gradle/
+android/.idea/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/app/release/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+ios/

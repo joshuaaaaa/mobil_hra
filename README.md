@@ -89,43 +89,20 @@ aplikace, má vlastní ikonu a funguje i bez internetu.
 > Hra používá ES moduly, takže ji nelze otevřít poklepáním na `index.html`
 > (`file://`) – musí běžet přes server. K tomu slouží `npm start`.
 
-### B) Opravdové APK pro Android (Capacitor)
+### B) Opravdové APK pro Android
 
-Potřebuješ nainstalované **Android Studio** (a JDK 17+).
+Hotový Android projekt je **součástí repozitáře** ve složce `android/`
+(včetně ikon a oprávnění pro upozornění), takže stačí:
 
-```bash
-npm install                 # stáhne Capacitor
-npx cap add android         # vytvoří složku android/
-npx cap sync android
-npx cap open android        # otevře projekt v Android Studiu
-```
+- **Android Studio → Open → vyber složku `android`** (ne kořen projektu!)
+  → počkat na Gradle Sync → **Build → Build Bundle(s)/APK(s) → Build APK(s)**
+- nebo z terminálu: `npm install && npx cap sync android && cd android && ./gradlew assembleDebug`
+- nebo **úplně bez instalování čehokoliv**: na GitHubu v záložce **Actions**
+  spustit **„Sestavit APK"** a stáhnout hotový soubor z *Artifacts*
 
-V Android Studiu pak **Build → Build Bundle(s)/APK(s) → Build APK(s)**,
-nebo z příkazové řádky:
+Výsledek je vždycky `android/app/build/outputs/apk/debug/app-debug.apk`.
 
-```bash
-npm run android:build       # výsledek: android/app/build/outputs/apk/debug/app-debug.apk
-```
-
-APK zkopíruj do telefonu a nainstaluj (je potřeba povolit instalaci z neznámých zdrojů).
-
-**Systémová upozornění v APK:** hra sama pozná plugin
-`@capacitor/local-notifications` a použije opravdová Android oznámení.
-Doinstaluj ho a přidej do `android/app/src/main/AndroidManifest.xml`
-oprávnění `POST_NOTIFICATIONS`:
-
-```bash
-npm i @capacitor/local-notifications
-npx cap sync android
-```
-
-```xml
-<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
-```
-
-Bez pluginu (jako PWA v prohlížeči) hra použije webová oznámení – fungují,
-ale jen dokud je aplikace v paměti.
+📖 **Podrobný návod včetně řešení nejčastějších chyb: [docs/ANDROID.md](docs/ANDROID.md)**
 
 ---
 
