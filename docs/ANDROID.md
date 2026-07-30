@@ -27,16 +27,31 @@ GitHub sám sestaví APK.
 - **Android Studio** (aktuální verze)
 - **JDK 17** – Android Studio ho má v sobě, nic zvlášť neinstaluj
 - Android SDK **API 34** (Studio si ho nabídne samo při prvním otevření)
+- **Node.js** – ano, i pro Android Studio, viz krok 1 níže
 
 ### Postup
 
-1. **Android Studio → Open** (ne „New Project", ne „Import Project"!)
-2. Vyber složku **`android`** uvnitř projektu — tedy `mobil_hra/android`,
-   **ne** `mobil_hra`. Tohle je nejčastější chyba.
-3. Počkej, až dole doběhne **Gradle Sync** (poprvé to trvá i 10 minut,
+1. **Nejdřív jednou v terminálu ve složce projektu:**
+
+   ```bash
+   npm install
+   npx cap sync android
+   ```
+
+   > **Tohle nejde přeskočit.** Capacitor si své Android knihovny
+   > (`:capacitor-android`, `:capacitor-local-notifications`) bere přímo
+   > z `node_modules` — soubor `android/capacitor.settings.gradle` na ně
+   > odkazuje cestou `../node_modules/…`. Bez `npm install` skončí Gradle Sync
+   > chybou *„project directory does not exist"* nebo
+   > *„Could not find :capacitor-android"*. Stačí to udělat jednou.
+
+2. **Android Studio → Open** (ne „New Project", ne „Import Project"!)
+3. Vyber složku **`android`** uvnitř projektu — tedy `mobil_hra/android`,
+   **ne** `mobil_hra`. Tohle je druhá nejčastější chyba.
+4. Počkej, až dole doběhne **Gradle Sync** (poprvé to trvá i 10 minut,
    protože se stahují knihovny — musíš být online)
-4. V horním menu **Build → Build App Bundle(s) / APK(s) → Build APK(s)**
-5. Až se dole objeví bublina *„APK(s) generated successfully"*, klikni v ní
+5. V horním menu **Build → Build App Bundle(s) / APK(s) → Build APK(s)**
+6. Až se dole objeví bublina *„APK(s) generated successfully"*, klikni v ní
    na **locate**
 
 APK najdeš tady:
@@ -96,15 +111,46 @@ Gradle JDK* → vyber **jbr-17** (nebo Temurin 17).
 *Tools → SDK Manager → SDK Platforms* → zaškrtni **Android 14 (API 34)**,
 *SDK Tools* → **Android SDK Build-Tools 34**. Apply.
 
-### Aplikace se nainstaluje, ale je bílá / prázdná
-Chybí ve složce aplikace zkopírovaná hra. V tomhle projektu už to Gradle dělá
-sám (úkol `copyHraDoAplikace` v `android/app/build.gradle`), ale kdyby ne:
+### Bílá obrazovka (aplikace naběhne a pak zbělá)
 
-```bash
-npx cap sync android
-```
+Od verze 1.0.1 hra bílou obrazovku nedělá — místo ní ukáže **„Něco se pokazilo 😿"**
+i s popisem chyby. Ten popis je to nejcennější, co se dá poslat dál.
 
-a v Android Studiu **Build → Clean Project**, pak znovu Build APK.
+Nejčastější příčiny, seřazené podle pravděpodobnosti:
+
+1. **Service worker.** V prohlížeči zajišťuje offline režim, ale uvnitř APK si
+   leze do zelí s Capacitorem, který soubory servíruje sám. Typický projev je
+   přesně tohle: aplikace naběhne a po chvíli nebo po prvním kliknutí zbělá.
+   Hra ho v APK od 1.0.1 neregistruje a ten dřív zaregistrovaný sama zruší
+   (funkce `registerSW()` v `www/js/main.js`).
+
+   > Pokud jsi měl nainstalovanou starší verzi, **starý service worker
+   > zůstává v datech aplikace i po přeinstalování.** Nová verze si s ním
+   > poradí sama, ale nejjistější je aplikaci nejdřív odinstalovat, nebo dát
+   > *Nastavení → Aplikace → Tužkozvěř → Úložiště → Vymazat data*.
+
+2. **Chybí zkopírovaná hra v aplikaci.** Gradle to dělá sám (úkol
+   `copyHraDoAplikace` v `android/app/build.gradle`), ale kdyby ne:
+   `npx cap sync android`, pak v Android Studiu **Build → Clean Project**
+   a znovu Build APK.
+
+3. **Chyba v JavaScriptu.** Od 1.0.1 se vypíše na obrazovku.
+
+### Jak si přečíst opravdovou chybu z telefonu
+
+Tohle ukáže úplně přesně, co se děje — jako by hra běžela na počítači:
+
+1. V telefonu zapni *Nastavení → Informace o telefonu* → 7× klepni na
+   *Číslo sestavení* → *Vývojářské možnosti → Ladění přes USB*
+2. Připoj telefon kabelem k počítači a spusť v něm hru
+3. Na počítači otevři v Chrome adresu **`chrome://inspect`**
+4. U položky *Tužkozvěř* klikni na **inspect** → otevře se konzole
+5. Záložka **Console** ukáže červené chyby, záložka **Network** nenačtené soubory
+
+### Kterou verzi mám nainstalovanou?
+V aplikaci **⚙ Nastavení** úplně dole je řádek
+`Tužkozvěř · verze 1.0.1 · aplikace`. Slovo *aplikace* znamená, že běží
+jako APK (v prohlížeči je tam *prohlížeč*).
 
 ### „Could not find :capacitor-android:" nebo chybí `node_modules`
 Nespustil se `npm install`. Capacitor si své Android knihovny bere

@@ -38,7 +38,9 @@ body{
 /* ---------- obrazovky ---------- */
 .screen{
   display:none;
-  position:absolute; inset:0;
+  /* pevné pozicování je spolehlivější než absolutní + výška rodiče,
+     a explicitní strany fungují i na starších WebView (inset je novinka) */
+  position:fixed; top:0; right:0; bottom:0; left:0;
   flex-direction:column;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   overflow:hidden;
@@ -156,7 +158,7 @@ h1,h2,h3{ margin:0; font-weight:700; letter-spacing:.3px }
 /* ---------- pódium s mazlíčkem ---------- */
 .stage-wrap{ flex:1; position:relative; min-height:180px; display:flex; align-items:center; justify-content:center }
 #pet-canvas{ width:100%; height:100%; touch-action:none }
-.fx-layer{ position:absolute; inset:0; pointer-events:none; overflow:hidden }
+.fx-layer{ position:absolute; top:0; right:0; bottom:0; left:0; pointer-events:none; overflow:hidden }
 .fx{ position:absolute; font-size:1.6rem; animation:fx-float 1.3s ease-out forwards }
 @keyframes fx-float{ from{ transform:translateY(0) scale(.5); opacity:1 } to{ transform:translateY(-90px) scale(1.25); opacity:0 } }
 .speech{
@@ -281,7 +283,7 @@ h1,h2,h3{ margin:0; font-weight:700; letter-spacing:.3px }
 .time-row label{ display:flex; align-items:center; gap:6px; font-size:.9em }
 
 /* ---------- modal + toast ---------- */
-.modal-backdrop{ position:fixed; inset:0; background:#0006; display:flex; align-items:center; justify-content:center; padding:20px; z-index:50 }
+.modal-backdrop{ position:fixed; top:0; right:0; bottom:0; left:0; background:#0006; display:flex; align-items:center; justify-content:center; padding:20px; z-index:50 }
 .modal{
   background:var(--paper); border:3px solid var(--ink); border-radius:22px; padding:18px;
   width:min(92vw,420px); max-height:82vh; overflow-y:auto; text-align:center;

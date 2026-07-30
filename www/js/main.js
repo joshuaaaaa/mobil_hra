@@ -12,6 +12,8 @@ import * as notify from './core/notify.js';
 import { sfx, unlock as unlockAudio } from './core/audio.js';
 import { GAMES } from './games/games.js';
 
+export const VERZE = '1.0.1';
+
 const state = () => S.get();
 
 let pickedSpecies = null;      // při zakládání hry
@@ -32,6 +34,9 @@ function init() {
   bindStatic();
   registerSW();
   notify.initChannel();
+
+  const vl = $('#version-line');
+  if (vl) vl.textContent = `Tužkozvěř · verze ${VERZE} · ${isNative() ? 'aplikace' : 'prohlížeč'}`;
 
   if (S.hasSave() && state().pet.species) {
     $('#btn-continue').hidden = false;
@@ -923,12 +928,44 @@ function exitGameSafe() {
 }
 
 /* =========================================================
-   SERVICE WORKER (aby hra fungovala i bez internetu)
+   SERVICE WORKER
+   V prohlížeči (PWA) díky němu hra funguje offline.
+   V APK ho ale nechceme – Capacitor servíruje soubory sám
+   a service worker mu do toho mluví (typicky bílá obrazovka).
    ========================================================= */
-function registerSW() {
-  if (!('serviceWorker' in navigator)) return;
-  if (location.protocol === 'file:') return;
-  navigator.serviceWorker.register('sw.js').catch(() => { /* nevadí */ });
+export function isNative() {
+  const C = window.Capacitor;
+  if (!C) return false;
+  if (typeof C.isNativePlatform === 'function') return C.isNativePlatform();
+  if (typeof C.getPlatform === 'function') return C.getPlatform() !== 'web';
+  return !!C.isNative;
 }
 
-init();
+async function registerSW() {
+  if (!('serviceWorker' in navigator)) return;
+
+  if (isNative()) {
+    // V aplikaci ho zrušíme – a to i ten, co se stihl nainstalovat dřív.
+    try {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+      if (window.caches) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+    } catch (e) { /* nevadí */ }
+    return;
+  }
+
+  if (location.protocol === 'file:') return;
+  try { await navigator.serviceWorker.register('sw.js'); } catch (e) { /* nevadí */ }
+}
+
+/* Start hry – kdyby cokoli selhalo, ať to jde vidět. */
+try {
+  init();
+} catch (e) {
+  console.error(e);
+  if (window.__hlasitChybu) window.__hlasitChybu('Hra se nespustila:', (e && e.stack) || String(e));
+  else throw e;
+}

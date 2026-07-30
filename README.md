@@ -92,13 +92,22 @@ aplikace, má vlastní ikonu a funguje i bez internetu.
 ### B) Opravdové APK pro Android
 
 Hotový Android projekt je **součástí repozitáře** ve složce `android/`
-(včetně ikon a oprávnění pro upozornění), takže stačí:
+(včetně ikon a oprávnění pro upozornění).
 
-- **Android Studio → Open → vyber složku `android`** (ne kořen projektu!)
-  → počkat na Gradle Sync → **Build → Build Bundle(s)/APK(s) → Build APK(s)**
-- nebo z terminálu: `npm install && npx cap sync android && cd android && ./gradlew assembleDebug`
-- nebo **úplně bez instalování čehokoliv**: na GitHubu v záložce **Actions**
-  spustit **„Sestavit APK"** a stáhnout hotový soubor z *Artifacts*
+**Nejjednodušší – bez instalování čehokoliv:** na GitHubu záložka **Actions**
+→ **„Sestavit APK"** → z *Artifacts* stáhnout hotový soubor.
+
+**Ve vlastním počítači** je potřeba nejdřív jednou stáhnout Capacitor
+(jeho Android knihovny leží v `node_modules`, bez toho Gradle sync spadne):
+
+```bash
+npm install
+npx cap sync android
+```
+
+a pak buď **Android Studio → Open → složka `android`** (ne kořen projektu!)
+→ **Build → Build Bundle(s)/APK(s) → Build APK(s)**,
+nebo `cd android && ./gradlew assembleDebug`.
 
 Výsledek je vždycky `android/app/build/outputs/apk/debug/app-debug.apk`.
 
