@@ -2,7 +2,7 @@
    main.js – propojení všeho dohromady
    ========================================================= */
 import { $, $$, showScreen, currentScreen, toast, modal, closeModal, fx, say, startLoop, stopLoop, onScreen } from './ui/ui.js';
-import { Sketch, drawPaper, fitCanvas } from './render/pencil.js';
+import { Sketch, drawPaper, fitCanvas, boxFor } from './render/pencil.js';
 import { drawCreature, drawEgg } from './render/creature.js';
 import { SPECIES, SPECIES_BY_ID, DIETS } from './data/species.js';
 import { FOODS, FOOD_BY_ID, SHOP, BADGES, DAILY_TASKS, JOKES, NAME_IDEAS, QUIZ } from './data/content.js';
@@ -12,7 +12,7 @@ import * as notify from './core/notify.js';
 import { sfx, unlock as unlockAudio } from './core/audio.js';
 import { GAMES } from './games/games.js';
 
-export const VERZE = '1.0.1';
+export const VERZE = '1.0.2';
 
 const state = () => S.get();
 
@@ -35,8 +35,11 @@ function init() {
   registerSW();
   notify.initChannel();
 
-  const vl = $('#version-line');
-  if (vl) vl.textContent = `Tužkozvěř · verze ${VERZE} · ${isNative() ? 'aplikace' : 'prohlížeč'}`;
+  const popis = `Tužkozvěř · verze ${VERZE} · ${isNative() ? 'aplikace' : 'prohlížeč'}`;
+  for (const id of ['#version-line', '#version-welcome']) {
+    const el = $(id);
+    if (el) el.textContent = popis;
+  }
 
   if (S.hasSave() && state().pet.species) {
     $('#btn-continue').hidden = false;
@@ -79,7 +82,8 @@ function startWelcomeLoop() {
   startLoop(t => {
     if (currentScreen() !== 'screen-welcome') return;
     if (t > swapAt) { idx = (idx + 1) % demo.length; swapAt = t + 3; }
-    const { ctx, w, h } = fitCanvas(cv, cv.clientWidth || 320, (cv.clientWidth || 320) * 0.8);
+    const box = boxFor(cv, { max: 320, ratio: 0.8 });
+    const { ctx, w, h } = fitCanvas(cv, box.w, box.h);
     drawPaper(ctx, w, h, { margin: false });
     const sk = new Sketch(ctx);
     drawCreature(sk, { species: demo[idx], mood: 0.85, t }, { cx: w / 2, cy: h / 2 + 22, scale: Math.min(w, h) / 260 });
@@ -150,7 +154,8 @@ function openDetail(sp) {
   const cv = $('#detail-canvas');
   startLoop(t => {
     if (currentScreen() !== 'screen-detail') return;
-    const { ctx, w, h } = fitCanvas(cv, cv.clientWidth || 300, (cv.clientWidth || 300) * 0.95);
+    const box = boxFor(cv, { max: 300, ratio: 0.95, pad: 40 });
+    const { ctx, w, h } = fitCanvas(cv, box.w, box.h);
     drawPaper(ctx, w, h, { margin: false });
     const sk = new Sketch(ctx);
     drawCreature(sk, { species: sp, mood: 0.85, t }, { cx: w / 2, cy: h / 2 + 20, scale: Math.min(w, h) / 250 });
@@ -162,7 +167,9 @@ function openDetail(sp) {
    ========================================================= */
 function openNameScreen() {
   const sp = pickedSpecies;
-  $('#name-heading').textContent = `Jak se bude jmenovat tvůj ${sp.name.toLowerCase()}?`;
+  // „tvůj králíček“, ale „tvoje koťátko“ i „tvoje želvička“
+  const tvuj = sp.rod === 'm' ? 'tvůj' : 'tvoje';
+  $('#name-heading').textContent = `Jak se bude jmenovat ${tvuj} ${sp.name.toLowerCase()}?`;
   const inp = $('#name-input');
   inp.value = '';
   $('#name-err').hidden = true;
@@ -180,7 +187,8 @@ function openNameScreen() {
   const cv = $('#name-canvas');
   startLoop(t => {
     if (currentScreen() !== 'screen-name') return;
-    const { ctx, w, h } = fitCanvas(cv, cv.clientWidth || 300, (cv.clientWidth || 300) * 0.8);
+    const box = boxFor(cv, { max: 300, ratio: 0.8, pad: 40 });
+    const { ctx, w, h } = fitCanvas(cv, box.w, box.h);
     drawPaper(ctx, w, h, { margin: false });
     const sk = new Sketch(ctx);
     if (sp.birth === 'egg') drawEgg(sk, sp, { cx: w / 2, cy: h / 2, scale: Math.min(w, h) / 220 }, t, 0, 0);
@@ -247,7 +255,8 @@ function openHatch() {
 
   startLoop(t => {
     if (currentScreen() !== 'screen-hatch') return;
-    const { ctx, w, h } = fitCanvas(cv, cv.clientWidth || 320, (cv.clientWidth || 320) * 0.95);
+    const box = boxFor(cv, { max: 320, ratio: 0.95, pad: 40 });
+    const { ctx, w, h } = fitCanvas(cv, box.w, box.h);
     drawPaper(ctx, w, h, { margin: false });
     const sk = new Sketch(ctx);
     shake = Math.max(0, shake - 0.03);
@@ -363,7 +372,8 @@ function startHomeLoop() {
     const s = state();
     const sp = sim.species(s); if (!sp) return;
     const st = sim.stage(s);
-    const { ctx, w, h } = fitCanvas(cv, cv.clientWidth, cv.clientHeight);
+    const stage = cv.parentElement;
+    const { ctx, w, h } = fitCanvas(cv, stage.clientWidth, stage.clientHeight);
     drawPaper(ctx, w, h);
     const sk = new Sketch(ctx);
 

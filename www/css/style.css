@@ -86,8 +86,16 @@ h1,h2,h3{ margin:0; font-weight:700; letter-spacing:.3px }
 .topbar{ display:flex; align-items:center; gap:6px; padding:6px 8px; border-bottom:2px dashed var(--line); }
 .topbar h2{ flex:1; font-size:1.15rem; text-align:center }
 
+/* ---------- plátna ----------
+   Pojistka: plátno bez omezené šířky by se mohlo roztáhnout podle svého
+   rozlišení, to rozlišení by se podle šířky zase přepočítalo – a takhle
+   dokola, dokud nedojde paměť. Nikdy nesmí přerůst svého rodiče. */
+canvas{ max-width:100%; }
+
 /* ---------- úvodní obrazovka ---------- */
 .welcome-canvas{ width:min(78vw,320px); height:auto }
+#name-canvas{ width:min(76vw,300px); height:auto }
+#hatch-canvas{ width:min(80vw,320px); height:auto }
 .name-input{
   font-family:inherit; font-size:1.3rem; text-align:center; padding:12px;
   width:min(88vw,340px); border:2px solid var(--ink); border-radius:14px;

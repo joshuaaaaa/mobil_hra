@@ -1,6 +1,6 @@
 {
   "name": "tuzkozver",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Tužkozvěř – kreslený virtuální mazlíček pro děti (Android / tablet). Hra běží offline, bez reklam a bez nákupů.",
   "private": true,
   "type": "module",

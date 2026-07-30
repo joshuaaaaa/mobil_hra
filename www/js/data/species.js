@@ -17,7 +17,7 @@ export const SPECIES = [
   /* ================= OPRAVDOVÁ ZVÍŘATA ================= */
 
   {
-    id: 'kote', name: 'Koťátko', kind: 'real', birth: 'baby', birthWord: 'koťátko',
+    id: 'kote', name: 'Koťátko', kind: 'real', birth: 'baby', birthWord: 'koťátko', rod: 'n',
     latin: 'Felis catus', diet: 'maso', active: 'noc',
     desc: 'Malá kočka, co přede jako motorka a spí klidně 16 hodin denně. Když se ti otře o nohu, značkuje si tě jako „svého člověka“.',
     facts: [
@@ -40,7 +40,7 @@ export const SPECIES = [
   },
 
   {
-    id: 'stene', name: 'Štěňátko', kind: 'real', birth: 'baby', birthWord: 'štěňátko',
+    id: 'stene', name: 'Štěňátko', kind: 'real', birth: 'baby', birthWord: 'štěňátko', rod: 'n',
     latin: 'Canis familiaris', diet: 'vse', active: 'den',
     desc: 'Chlupatá kupa nadšení. Miluje tebe, míček, jídlo a kaluže – přesně v tomhle pořadí.',
     facts: [
@@ -63,7 +63,7 @@ export const SPECIES = [
   },
 
   {
-    id: 'kralik', name: 'Králíček', kind: 'real', birth: 'baby', birthWord: 'králíče',
+    id: 'kralik', name: 'Králíček', kind: 'real', birth: 'baby', birthWord: 'králíče', rod: 'm',
     latin: 'Oryctolagus cuniculus', diet: 'bylo', active: 'soumrak',
     desc: 'Uši jak antény, nos v jednom kuse mrká. Když má radost, vyskočí a otočí se ve vzduchu – říká se tomu binky.',
     facts: [
@@ -86,7 +86,7 @@ export const SPECIES = [
   },
 
   {
-    id: 'tucnak', name: 'Tučňák', kind: 'real', birth: 'egg', birthWord: 'vajíčko',
+    id: 'tucnak', name: 'Tučňák', kind: 'real', birth: 'egg', birthWord: 'vajíčko', rod: 'm',
     latin: 'Pygoscelis', diet: 'maso', active: 'den',
     desc: 'Pán ledu ve fraku. Chodit mu moc nejde, ale ve vodě lítá jako raketa.',
     facts: [
@@ -109,7 +109,7 @@ export const SPECIES = [
   },
 
   {
-    id: 'zelva', name: 'Želvička', kind: 'real', birth: 'egg', birthWord: 'vajíčko',
+    id: 'zelva', name: 'Želvička', kind: 'real', birth: 'egg', birthWord: 'vajíčko', rod: 'f',
     latin: 'Testudo', diet: 'bylo', active: 'den',
     desc: 'Nikam nespěchá a má vždycky s sebou vlastní domeček. Klid v kostce – doslova.',
     facts: [
@@ -132,7 +132,7 @@ export const SPECIES = [
   },
 
   {
-    id: 'papousek', name: 'Papoušek', kind: 'real', birth: 'egg', birthWord: 'vajíčko',
+    id: 'papousek', name: 'Papoušek', kind: 'real', birth: 'egg', birthWord: 'vajíčko', rod: 'm',
     latin: 'Psittacidae', diet: 'bylo', active: 'den',
     desc: 'Duhový klaun, který opakuje všechno, co řekneš. I to, co jsi říct nechtěl.',
     facts: [
@@ -155,7 +155,7 @@ export const SPECIES = [
   },
 
   {
-    id: 'jezek', name: 'Ježeček', kind: 'real', birth: 'baby', birthWord: 'ježčátko',
+    id: 'jezek', name: 'Ježeček', kind: 'real', birth: 'baby', birthWord: 'ježčátko', rod: 'm',
     latin: 'Erinaceus', diet: 'vse', active: 'noc',
     desc: 'Chodící kartáček s čumáčkem. Když se lekne, sbalí se do dokonalé koule.',
     facts: [
@@ -178,7 +178,7 @@ export const SPECIES = [
   },
 
   {
-    id: 'panda', name: 'Panda', kind: 'real', birth: 'baby', birthWord: 'mimino',
+    id: 'panda', name: 'Panda', kind: 'real', birth: 'baby', birthWord: 'mimino', rod: 'f',
     latin: 'Ailuropoda melanoleuca', diet: 'bylo', active: 'den',
     desc: 'Černobílý medvěd, který 14 hodin denně jenom křupe bambus. Životní styl, který má něco do sebe.',
     facts: [
@@ -201,7 +201,7 @@ export const SPECIES = [
   },
 
   {
-    id: 'liska', name: 'Liška', kind: 'real', birth: 'baby', birthWord: 'lištička',
+    id: 'liska', name: 'Liška', kind: 'real', birth: 'baby', birthWord: 'lištička', rod: 'f',
     latin: 'Vulpes vulpes', diet: 'vse', active: 'soumrak',
     desc: 'Rezavá chytračka s ohonem jako péřová bunda. Vždycky vypadá, že něco chystá. Většinou chystá.',
     facts: [
@@ -224,7 +224,7 @@ export const SPECIES = [
   },
 
   {
-    id: 'axolotl', name: 'Axolotl', kind: 'real', birth: 'egg', birthWord: 'jikra',
+    id: 'axolotl', name: 'Axolotl', kind: 'real', birth: 'egg', birthWord: 'jikra', rod: 'm',
     latin: 'Ambystoma mexicanum', diet: 'maso', active: 'noc',
     desc: 'Růžový vodní mimozemšťan s věčným úsměvem a načechranými žábrami místo účesu.',
     facts: [
@@ -249,7 +249,7 @@ export const SPECIES = [
   /* ================= FANTASY TVOROVÉ ================= */
 
   {
-    id: 'zelmir', name: 'Zelmír Ušoun', kind: 'fantasy', birth: 'egg', birthWord: 'kokon',
+    id: 'zelmir', name: 'Zelmír Ušoun', kind: 'fantasy', birth: 'egg', birthWord: 'kokon', rod: 'm',
     latin: 'Sapiens auriculus', diet: 'bylo', active: 'den',
     desc: 'Prastarý zelený mudrc velikosti aktovky. Mluví pozpátku, mrká pomalu a tvrdí, že mu je 812 let. Uši mu prý slyší i myšlenky.',
     facts: [
@@ -272,7 +272,7 @@ export const SPECIES = [
   },
 
   {
-    id: 'vetvik', name: 'Větvík', kind: 'fantasy', birth: 'egg', birthWord: 'semínko',
+    id: 'vetvik', name: 'Větvík', kind: 'fantasy', birth: 'egg', birthWord: 'semínko', rod: 'm',
     latin: 'Arbor ambulans', diet: 'foto', active: 'den',
     desc: 'Chodící stromek s ohromným srdcem a slovní zásobou o třech slovech: „Já jsem Větvík.“ Podle tónu poznáš, jestli to znamená ahoj, hlad, nebo mám tě rád.',
     facts: [
@@ -295,7 +295,7 @@ export const SPECIES = [
   },
 
   {
-    id: 'kosmik', name: 'Kosmík Špičouš', kind: 'fantasy', birth: 'egg', birthWord: 'vesmírná kapsle',
+    id: 'kosmik', name: 'Kosmík Špičouš', kind: 'fantasy', birth: 'egg', birthWord: 'vesmírná kapsle', rod: 'm',
     latin: 'Homo logicus', diet: 'bylo', active: 'den',
     desc: 'Návštěvník ze vzdálené planety. Špičaté uši, dokonalá logika, nulový smysl pro humor – a přesto se ti dostane pod kůži. Místo pozdravu zvedá ruku a říká: „Žij dlouho a hraj si.“',
     facts: [
@@ -318,7 +318,7 @@ export const SPECIES = [
   },
 
   {
-    id: 'plaminek', name: 'Plamínek', kind: 'fantasy', birth: 'egg', birthWord: 'dračí vejce',
+    id: 'plaminek', name: 'Plamínek', kind: 'fantasy', birth: 'egg', birthWord: 'dračí vejce', rod: 'm',
     latin: 'Draco minimus', diet: 'maso', active: 'den',
     desc: 'Kapesní dráček. Umí kýchnout jiskru, ale zatím jen takovou, co zapálí svíčku. Pracuje na tom.',
     facts: [
@@ -341,7 +341,7 @@ export const SPECIES = [
   },
 
   {
-    id: 'duhoslav', name: 'Duhoslav', kind: 'fantasy', birth: 'baby', birthWord: 'hříbátko',
+    id: 'duhoslav', name: 'Duhoslav', kind: 'fantasy', birth: 'baby', birthWord: 'hříbátko', rod: 'm',
     latin: 'Equus arcus', diet: 'bylo', active: 'den',
     desc: 'Jednorožec, kterému se hříva mění podle nálady jako semafor. Když se směje, prší třpytky. Uklízíš je pak celý týden.',
     facts: [
@@ -364,7 +364,7 @@ export const SPECIES = [
   },
 
   {
-    id: 'blupik', name: 'Blupík', kind: 'fantasy', birth: 'egg', birthWord: 'hvězdná bublina',
+    id: 'blupik', name: 'Blupík', kind: 'fantasy', birth: 'egg', birthWord: 'hvězdná bublina', rod: 'm',
     latin: 'Gelatina stellaris', diet: 'vse', active: 'noc',
     desc: 'Rosolovitá kapka z vesmíru. Průhledná, mírně lepkavá a nadšeně ochotná sníst cokoliv – včetně tvé ponožky. Uvnitř se mu blýskají malé hvězdy.',
     facts: [

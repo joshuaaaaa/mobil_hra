@@ -211,15 +211,44 @@ export function drawPaper(ctx, w, h, opts = {}) {
   ctx.restore();
 }
 
-/** Přizpůsobí canvas velikosti prvku i hustotě pixelů. */
+/** Největší rozumné plátno – pojistka proti nechtěnému nafouknutí. */
+const MAX_CSS = 2000;
+
+/**
+ * Přizpůsobí canvas požadované velikosti i hustotě pixelů.
+ *
+ * Pozor na past: atribut `width` určuje nejen rozlišení, ale u plátna bez
+ * CSS šířky i to, jak široké se zobrazí. Kdyby se požadovaná velikost brala
+ * z plátna samotného, kousalo by se do ocasu a každý snímek by narostlo
+ * násobkem hustoty pixelů – během chvilky by došla paměť a vykreslovací
+ * proces by spadl (v telefonu se to projeví bílou obrazovkou).
+ * Proto tady zobrazenou velikost natvrdo zamykáme.
+ */
 export function fitCanvas(canvas, cssW, cssH) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-  const w = Math.max(1, Math.round(cssW)), h = Math.max(1, Math.round(cssH));
-  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
+  const w = Math.max(1, Math.min(MAX_CSS, Math.round(cssW) || 1));
+  const h = Math.max(1, Math.min(MAX_CSS, Math.round(cssH) || 1));
+
+  if (canvas.style.width !== w + 'px') canvas.style.width = w + 'px';
+  if (canvas.style.height !== h + 'px') canvas.style.height = h + 'px';
+
+  const bw = Math.round(w * dpr), bh = Math.round(h * dpr);
+  if (canvas.width !== bw || canvas.height !== bh) {
+    canvas.width = bw;
+    canvas.height = bh;
   }
   const ctx = canvas.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   return { ctx, w, h };
+}
+
+/**
+ * Spočítá velikost plátna z jeho *rodiče*, nikdy ne z něj samotného.
+ * `ratio` je poměr výšky k šířce, `max` strop v CSS pixelech.
+ */
+export function boxFor(canvas, { max = 320, ratio = 0.85, pad = 24 } = {}) {
+  const p = canvas.parentElement;
+  const avail = p ? p.clientWidth - pad : 0;
+  const w = Math.max(140, Math.min(max, avail > 0 ? avail : max));
+  return { w, h: Math.round(w * ratio) };
 }
