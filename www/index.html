@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f4ecd8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Tužkozvěř – můj mazlíček</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============ ÚVOD: VÍTEJ ============ -->
+  <section class="screen" id="screen-welcome">
+    <div class="paper-pad center-col">
+      <h1 class="logo">Tužkozvěř</h1>
+      <p class="logo-sub">tvůj vlastní kreslený mazlíček</p>
+      <canvas id="welcome-canvas" width="320" height="260" class="welcome-canvas"></canvas>
+      <button class="btn btn-big btn-primary" id="btn-start">Začínáme!</button>
+      <button class="btn btn-ghost" id="btn-continue" hidden>Pokračovat ve hře</button>
+      <p class="tiny-note">Tvůj mazlíček nikdy neumře. Když se mu chvíli nevěnuješ,<br>jen na tebe počká – klidně i pár dní.</p>
+    </div>
+  </section>
+
+  <!-- ============ ÚVOD: VÝBĚR DRUHU ============ -->
+  <section class="screen" id="screen-pick">
+    <div class="topbar">
+      <button class="icon-btn" data-back="screen-welcome">‹</button>
+      <h2>Koho si vezmeš domů?</h2>
+      <span class="spacer"></span>
+    </div>
+    <p class="hint">Klepni na tvora. Někteří se líhnou z <b>vajíčka</b>, jiní přijdou jako <b>mimino</b>.</p>
+    <div class="chip-row" id="pick-filter">
+      <button class="chip active" data-filter="all">Všichni</button>
+      <button class="chip" data-filter="real">Opravdová zvířata</button>
+      <button class="chip" data-filter="fantasy">Fantasy tvorové</button>
+      <button class="chip" data-filter="egg">Z vajíčka</button>
+      <button class="chip" data-filter="baby">Mimino</button>
+    </div>
+    <div class="species-grid" id="species-grid"></div>
+  </section>
+
+  <!-- ============ ÚVOD: DETAIL DRUHU ============ -->
+  <section class="screen" id="screen-detail">
+    <div class="topbar">
+      <button class="icon-btn" data-back="screen-pick">‹</button>
+      <h2 id="detail-title">Druh</h2>
+      <span class="spacer"></span>
+    </div>
+    <div class="detail-wrap">
+      <canvas id="detail-canvas" width="320" height="300"></canvas>
+      <div class="detail-info">
+        <p id="detail-desc" class="detail-desc"></p>
+        <ul class="fact-list" id="detail-facts"></ul>
+        <div class="detail-tags" id="detail-tags"></div>
+      </div>
+      <button class="btn btn-big btn-primary" id="btn-choose">Tohohle chci!</button>
+    </div>
+  </section>
+
+  <!-- ============ ÚVOD: JMÉNO ============ -->
+  <section class="screen" id="screen-name">
+    <div class="paper-pad center-col">
+      <h2 id="name-heading">Jak se bude jmenovat?</h2>
+      <canvas id="name-canvas" width="300" height="240"></canvas>
+      <input type="text" id="name-input" class="name-input" maxlength="14" placeholder="napiš jméno…" autocomplete="off" spellcheck="false">
+      <div class="name-suggestions" id="name-suggestions"></div>
+      <p class="err" id="name-err" hidden></p>
+      <button class="btn btn-big btn-primary" id="btn-name-ok">Hotovo</button>
+    </div>
+  </section>
+
+  <!-- ============ ÚVOD: LÍHNUTÍ ============ -->
+  <section class="screen" id="screen-hatch">
+    <div class="paper-pad center-col">
+      <h2 id="hatch-title">Něco se děje…</h2>
+      <canvas id="hatch-canvas" width="320" height="300"></canvas>
+      <p class="hatch-text" id="hatch-text">Klepej na vajíčko!</p>
+      <div class="tap-meter"><div class="tap-meter-fill" id="hatch-meter"></div></div>
+      <button class="btn btn-big btn-primary" id="btn-hatch-done" hidden>Ahoj!</button>
+    </div>
+  </section>
+
+  <!-- ============ DOMOV ============ -->
+  <section class="screen" id="screen-home">
+    <header class="hud">
+      <div class="hud-left">
+        <div class="hud-name" id="hud-name">–</div>
+        <div class="hud-stage" id="hud-stage">–</div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-badge" id="hud-coins" title="Hvězdičky">⭐ 0</div>
+        <div class="hud-badge" id="hud-level" title="Úroveň">Lv 1</div>
+        <button class="icon-btn" id="btn-settings" title="Nastavení">⚙</button>
+      </div>
+    </header>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="stage-wrap">
+      <canvas id="pet-canvas"></canvas>
+      <div class="fx-layer" id="fx-layer"></div>
+      <div class="speech" id="speech" hidden></div>
+      <div class="stage-flags">
+        <span class="flag" id="flag-paused" hidden>⏸ Pauza</span>
+        <span class="flag" id="flag-quiet" hidden>🌙 Noční klid</span>
+        <span class="flag" id="flag-sick" hidden>🤒 Nemocný</span>
+      </div>
+    </div>
+
+    <div class="quick-tasks" id="quick-tasks"></div>
+
+    <nav class="actions" id="actions">
+      <button class="act" data-act="feed"><span class="act-i">🍎</span><span>Krmení</span></button>
+      <button class="act" data-act="cuddle"><span class="act-i">🤗</span><span>Mazlení</span></button>
+      <button class="act" data-act="play"><span class="act-i">🎮</span><span>Zábava</span></button>
+      <button class="act" data-act="wash"><span class="act-i">🛁</span><span>Mytí</span></button>
+      <button class="act" data-act="sleep"><span class="act-i">😴</span><span>Spánek</span></button>
+      <button class="act" data-act="school"><span class="act-i">📚</span><span>Škola</span></button>
+    </nav>
+
+    <nav class="bottomnav">
+      <button class="nav-btn active" data-goto="screen-home"><span>🏠</span>Domov</button>
+      <button class="nav-btn" data-goto="screen-games"><span>🎲</span>Hry</button>
+      <button class="nav-btn" data-goto="screen-shop"><span>🛒</span>Obchod</button>
+      <button class="nav-btn" data-goto="screen-book"><span>📖</span>Kniha</button>
+    </nav>
+  </section>
+
+  <!-- ============ HRY ============ -->
+  <section class="screen" id="screen-games">
+    <div class="topbar">
+      <button class="icon-btn" data-back="screen-home">‹</button>
+      <h2>Hry a hlavolamy</h2>
+      <span class="hud-badge" id="games-coins">⭐ 0</span>
+    </div>
+    <p class="hint" id="games-hint">Za hraní získáš <b>hvězdičky</b> a tvůj mazlíček <b>radost</b> i <b>zkušenosti</b>.</p>
+    <div class="game-list" id="game-list"></div>
+    <div class="game-host" id="game-host" hidden></div>
+    <nav class="bottomnav">
+      <button class="nav-btn" data-goto="screen-home"><span>🏠</span>Domov</button>
+      <button class="nav-btn active" data-goto="screen-games"><span>🎲</span>Hry</button>
+      <button class="nav-btn" data-goto="screen-shop"><span>🛒</span>Obchod</button>
+      <button class="nav-btn" data-goto="screen-book"><span>📖</span>Kniha</button>
+    </nav>
+  </section>
+
+  <!-- ============ OBCHOD ============ -->
+  <section class="screen" id="screen-shop">
+    <div class="topbar">
+      <button class="icon-btn" data-back="screen-home">‹</button>
+      <h2>Obchod</h2>
+      <span class="hud-badge" id="shop-coins">⭐ 0</span>
+    </div>
+    <div class="chip-row" id="shop-tabs">
+      <button class="chip active" data-shop="food">Jídlo</button>
+      <button class="chip" data-shop="toy">Hračky</button>
+      <button class="chip" data-shop="wear">Oblečky</button>
+      <button class="chip" data-shop="care">Péče</button>
+    </div>
+    <div class="shop-grid" id="shop-grid"></div>
+    <nav class="bottomnav">
+      <button class="nav-btn" data-goto="screen-home"><span>🏠</span>Domov</button>
+      <button class="nav-btn" data-goto="screen-games"><span>🎲</span>Hry</button>
+      <button class="nav-btn active" data-goto="screen-shop"><span>🛒</span>Obchod</button>
+      <button class="nav-btn" data-goto="screen-book"><span>📖</span>Kniha</button>
+    </nav>
+  </section>
+
+  <!-- ============ KNIHA ============ -->
+  <section class="screen" id="screen-book">
+    <div class="topbar">
+      <button class="icon-btn" data-back="screen-home">‹</button>
+      <h2>Velká kniha</h2>
+      <span class="spacer"></span>
+    </div>
+    <div class="chip-row" id="book-tabs">
+      <button class="chip active" data-book="diary">Deník</button>
+      <button class="chip" data-book="facts">Encyklopedie</button>
+      <button class="chip" data-book="badges">Odznaky</button>
+      <button class="chip" data-book="album">Album druhů</button>
+    </div>
+    <div class="book-page" id="book-page"></div>
+    <nav class="bottomnav">
+      <button class="nav-btn" data-goto="screen-home"><span>🏠</span>Domov</button>
+      <button class="nav-btn" data-goto="screen-games"><span>🎲</span>Hry</button>
+      <button class="nav-btn" data-goto="screen-shop"><span>🛒</span>Obchod</button>
+      <button class="nav-btn active" data-goto="screen-book"><span>📖</span>Kniha</button>
+    </nav>
+  </section>
+
+  <!-- ============ NASTAVENÍ ============ -->
+  <section class="screen" id="screen-settings">
+    <div class="topbar">
+      <button class="icon-btn" data-back="screen-home">‹</button>
+      <h2>Nastavení</h2>
+      <span class="spacer"></span>
+    </div>
+    <div class="settings-body">
+
+      <div class="card">
+        <h3>⏸ Pauza hry</h3>
+        <p class="muted">Když dáš pauzu, čas se pro mazlíčka zastaví. Nezhorší se mu nálada ani hlad – ať už jedeš na tábor, nebo máš zákaz mobilu.</p>
+        <label class="switch-row"><span>Hra pozastavena</span><input type="checkbox" id="set-paused"></label>
+        <p class="muted" id="pause-info"></p>
+      </div>
+
+      <div class="card">
+        <h3>🌙 Noční klid / nerušit</h3>
+        <p class="muted">V tomhle čase mazlíček spí, nic se nezhoršuje a nepřijde žádné upozornění.</p>
+        <label class="switch-row"><span>Zapnout noční klid</span><input type="checkbox" id="set-quiet"></label>
+        <div class="time-row">
+          <label>Od <input type="time" id="set-quiet-from" value="20:30"></label>
+          <label>Do <input type="time" id="set-quiet-to" value="07:00"></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🔔 Upozornění</h3>
+        <p class="muted">Mazlíček se občas během dne sám ozve, že něco potřebuje. Nikdy ne v noci ani při pauze.</p>
+        <label class="switch-row"><span>Povolit upozornění</span><input type="checkbox" id="set-notify"></label>
+        <label class="switch-row"><span>Maximálně za den</span>
+          <select id="set-notify-max"><option value="2">2</option><option value="4" selected>4</option><option value="6">6</option><option value="8">8</option></select>
+        </label>
+        <button class="btn btn-ghost" id="btn-test-notify">Vyzkoušet upozornění</button>
+      </div>
+
+      <div class="card">
+        <h3>🔊 Zvuk a pohyb</h3>
+        <label class="switch-row"><span>Zvuky</span><input type="checkbox" id="set-sound" checked></label>
+        <label class="switch-row"><span>Míň pohybu (klidnější kresba)</span><input type="checkbox" id="set-calm"></label>
+        <label class="switch-row"><span>Velké písmo</span><input type="checkbox" id="set-bigtext"></label>
+      </div>
+
+      <div class="card">
+        <h3>👨‍👩‍👧 Pro rodiče</h3>
+        <p class="muted">Hra běží celá offline v mobilu, nic se nikam neodesílá, nejsou v ní reklamy ani nákupy za peníze.
+        Mazlíček <b>nemůže umřít</b> a za neaktivitu se netrestá – po návratu se mu jen zlepší nálada pomaleji.
+        Doporučená doba hraní je pár minut denně.</p>
+        <label class="switch-row"><span>Denní připomínka péče</span><input type="checkbox" id="set-daily" checked></label>
+        <label class="switch-row"><span>Čas připomínky</span><input type="time" id="set-daily-time" value="16:30"></label>
+      </div>
+
+      <div class="card danger">
+        <h3>🗑 Začít znovu</h3>
+        <p class="muted">Smaže mazlíčka i všechen postup. Tohle nejde vrátit.</p>
+        <button class="btn btn-danger" id="btn-reset">Smazat a začít znovu</button>
+      </div>
+
+      <p class="version">Tužkozvěř · verze 1.0</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ MODÁLNÍ OKNO ============ -->
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal">
+    <h3 id="modal-title"></h3>
+    <div id="modal-body"></div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+
+<!-- ============ TOASTY ============ -->
+<div class="toast-host" id="toast-host"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

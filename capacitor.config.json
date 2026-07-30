@@ -1,0 +1,15 @@
+{
+  "appId": "cz.tuzkozver.hra",
+  "appName": "Tužkozvěř",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#f6f0e2"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon",
+      "iconColor": "#d2694b"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "tuzkozver",
+  "version": "1.0.0",
+  "description": "Tužkozvěř – kreslený virtuální mazlíček pro děti (Android / tablet). Hra běží offline, bez reklam a bez nákupů.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "icons": "node tools/make-icons.mjs",
+    "android:init": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
+    "android:build": "npx cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/local-notifications": "^6.1.0"
+  }
+}
